@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValiaVoyage | Your Journey, Our Passion - Travel & Sewa Mobil Bali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            800: '#0F5288',
+                            900: '#0A3656',
+                            950: '#072A44',
+                        },
+                        emerald: {
+                            700: '#0D6E52',
+                            800: '#09523D',
+                            900: '#053B2C',
+                        },
+                        gold: {
+                            400: '#FACC15',
+                            500: '#D4AF37',
+                            600: '#B89225',
+                        },
+                        sand: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-text-shadow {
+            text-shadow: 0 2px 12px rgba(7, 42, 68, 0.75);
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-900 font-sans antialiased selection:bg-ocean-900 selection:text-white">
+
+    <!-- 1. NAVBAR RESPONSIF -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo ValiaVoyage -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-950 via-ocean-800 to-emerald-700 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform border border-gold-500/40">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-[#0A2540] tracking-tight block leading-none">Valia<span class="text-emerald-700">Voyage</span></span>
+                        <span class="text-[11px] uppercase tracking-[0.16em] text-amber-800 font-bold">Your Journey, Our Passion</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-[#0A2540]">
+                    <a href="#beranda" class="hover:text-emerald-700 transition-colors">Beranda</a>
+                    <a href="#paket" class="hover:text-emerald-700 transition-colors">Paket Wisata</a>
+                    <a href="#armada" class="hover:text-emerald-700 transition-colors">Sewa Mobil</a>
+                    <a href="#galeri" class="hover:text-emerald-700 transition-colors">Galeri</a>
+                    <a href="#testimoni" class="hover:text-emerald-700 transition-colors">Testimoni</a>
+                    <a href="#faq" class="hover:text-emerald-700 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Tombol Cepat WhatsApp & Mobile Trigger -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://wa.me/6288230874323?text=Halo%20ValiaVoyage%2C%20saya%20ingin%20konsultasi%20liburan%20%26%20sewa%20mobil%20di%20Bali." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <button onclick="openBookingModal()" class="hidden md:inline-flex items-center gap-2 bg-ocean-950 hover:bg-ocean-800 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                        <span>Pesan Sekarang</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-[#0A2540] hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1.5 shadow-xl">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">Beranda</a>
+            <a href="#paket" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">Paket Wisata Bali</a>
+            <a href="#armada" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">Armada Sewa Mobil</a>
+            <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">Galeri & Unit Asli</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">Testimoni</a>
+            <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-[#0A2540] font-bold hover:bg-slate-100 hover:text-emerald-700">FAQ</a>
+            <div class="pt-3 grid grid-cols-2 gap-2.5">
+                <a href="https://wa.me/6288230874323?text=Halo%20ValiaVoyage%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20di%20Bali." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm text-sm">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>
+                    <span>Chat WA</span>
+                </a>
+                <button onclick="openBookingModal()" class="flex items-center justify-center gap-2 bg-ocean-950 text-white font-bold py-3 rounded-xl shadow-sm text-sm cursor-pointer">
+                    <span>Booking Online</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION DENGAN FOTO BALI & PENCARIAN CEPAT -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-[#072A44]">
+        <!-- GANTI URL src DI BAWAH INI DENGAN LINK FOTO BALI ASLI ANDA JIKA SUDAH DI-HOSTING -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1600x900/072A44/FACC15?text=ValiaVoyage+Bali+Travel';"
+                alt="Keindahan Pulau Bali - ValiaVoyage" 
+                class="w-full h-full object-cover object-center opacity-55"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-[#072A44]/95 via-[#072A44]/85 to-[#072A44]/75"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#072A44]/90 border border-gold-400/60 text-gold-400 text-xs sm:text-sm font-bold mb-6 shadow-md">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>ValiaVoyage • Your Journey, Our Passion</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 hero-text-shadow">
+                    Eksplorasi Keindahan <span class="text-gold-400 italic">Bali</span> Dengan Kenyamanan Terbaik
+                </h1>
+                <p class="text-base sm:text-lg text-white leading-relaxed mb-10 max-w-2xl font-medium hero-text-shadow">
+                    Layanan paket tur privat eksklusif dan sewa mobil resmi di Kuta, Badung, Bali. Armada prima terawat, driver lokal ramah berpengalaman, serta harga jujur tanpa biaya tersembunyi.
+                </p>
+            </div>
+
+            <!-- Formulir Pencarian Cepat (Latar Putih Solid & Teks Gelap Tegas) -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-gold-500/40 max-w-5xl">
+                <form id="quick-search-form" onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <!-- Pilih Jenis Layanan -->
+                    <div>
+                        <label for="search-layanan" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-emerald-700"></i>
+                            Pilih Layanan
+                        </label>
+                        <select id="search-layanan" class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                            <option value="paket">Paket Wisata Bali</option>
+                            <option value="mobil">Sewa Mobil + Sopir & BBM</option>
+                        </select>
+                    </div>
+
+                    <!-- Tanggal Keberangkatan -->
+                    <div>
+                        <label for="search-tanggal" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">
+                            <i data-lucide="calendar" class="w-4 h-4 text-emerald-700"></i>
+                            Tanggal Keberangkatan
+                        </label>
+                        <input type="date" id="search-tanggal" required class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+
+                    <!-- Jumlah Peserta -->
+                    <div>
+                        <label for="search-peserta" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">
+                            <i data-lucide="users" class="w-4 h-4 text-emerald-700"></i>
+                            Jumlah Peserta
+                        </label>
+                        <select id="search-peserta" class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                            <option value="2">2 Orang</option>
+                            <option value="4" selected>4 Orang</option>
+                            <option value="6">6 Orang</option>
+                            <option value="10">10 - 14 Orang (Grup)</option>
+                        </select>
+                    </div>
+
+                    <!-- Tombol Lanjutkan -->
+                    <div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-ocean-950 to-emerald-700 hover:from-ocean-900 hover:to-emerald-800 text-white font-bold py-3.5 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="search" class="w-4 h-4 text-gold-400"></i>
+                            <span>Cek Ketersediaan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG PAKET WISATA & DESTINASI POPULER -->
+    <section id="paket" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div class="max-w-2xl">
+                    <span class="inline-block bg-emerald-700 text-white font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Destinasi & Tur Privat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0A2540] mt-3 mb-3">Paket Wisata Populer Bali</h2>
+                    <p class="text-[#334155] text-sm sm:text-base leading-relaxed">Pilih paket perjalanan favorit Anda. Klik tombol <strong class="text-[#0A2540]">Detail Rute & Fasilitas</strong> untuk melihat jadwal perjalanan (itinerary) serta rincian Include & Exclude.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-amber-100 border border-amber-300 px-4 py-2.5 rounded-full text-xs font-bold text-amber-900">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+                    <span>100% Private Tour (Tidak Digabung)</span>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Paket Wisata -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Diisi melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KATALOG ARMADA MOBIL VALIAVOYAGE -->
+    <section id="armada" class="py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-amber-100 text-amber-900 font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Armada Resmi ValiaVoyage</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0A2540] mt-3 mb-4">Pilihan Sewa Mobil di Bali</h2>
+                <p class="text-[#334155] text-sm sm:text-base leading-relaxed">Seluruh unit menggunakan foto asli armada kami yang bersih, terawat, dan siap menemani perjalanan Anda di Bali selama 12 jam per hari.</p>
+            </div>
+
+            <!-- Grid Armada -->
+            <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Diisi melalui JavaScript dengan foto asli yang diupload -->
+            </div>
+
+            <!-- Banner Info Opsi Lepas Kunci / Drop Bandara -->
+            <div class="mt-12 bg-gradient-to-r from-[#072A44] via-ocean-900 to-emerald-900 rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/20 text-gold-400 flex items-center justify-center shrink-0 border border-gold-400/30">
+                        <i data-lucide="key-round" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-white">Butuh Antar-Jemput Bandara Ngurah Rai atau Opsi Lepas Kunci?</h3>
+                        <p class="text-sm text-slate-100 mt-1 leading-relaxed">Kami juga melayani Airport Transfer (Kuta, Seminyak, Canggu, Ubud, Nusa Dua) serta sewa lepas kunci syarat mudah.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/6288230874323?text=Halo%20ValiaVoyage%2C%20saya%20ingin%20tanya%20info%20Airport%20Transfer%20%2F%20Sewa%20Lepas%20Kunci%20di%20Bali." target="_blank" rel="noopener" class="w-full lg:w-auto shrink-0 bg-gold-400 hover:bg-gold-500 text-[#072A44] font-bold px-6 py-3.5 rounded-2xl shadow-md transition-all text-center text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Tanya via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERI PERJALANAN & ARMADA ASLI -->
+    <section id="galeri" class="py-20 bg-sand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-emerald-700 text-white font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Dokumentasi Asli</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0A2540] mt-3 mb-3">Galeri Wisata & Armada ValiaVoyage</h2>
+                <p class="text-[#334155] text-sm sm:text-base leading-relaxed">Potret keaslian keindahan destinasi Bali dan kesiapan seluruh unit kendaraan ValiaVoyage di lapangan.</p>
+            </div>
+            <!-- GANTI URL src PADA GALERI DI BAWAH INI DENGAN LINK FOTO ASLI ANDA BILA PERLU -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=Ubud+Bali';" alt="Terasering & Budaya Ubud Bali" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Sawah Terasering & Budaya Ubud</span>
+                        <span class="text-xs text-[#334155]">Destinasi Budaya & Alam Bali</span>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=Bedugul+Bali';" alt="Pura Ulun Danu Beratan Bedugul" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Pura Ulun Danu Beratan, Bedugul</span>
+                        <span class="text-xs text-[#334155]">Paket Tur Bedugul & Tanah Lot</span>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=Uluwatu+Sunset';" alt="Pura Uluwatu & Sunset Bali" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Pura Uluwatu & Tari Kecak Sunset</span>
+                        <span class="text-xs text-[#334155]">Paket Tur Uluwatu Sunset & Kecak</span>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=Toyota+Hiace+Commuter';" alt="Armada Toyota Hiace Commuter ValiaVoyage" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Unit Toyota Hiace Commuter (14 Seat)</span>
+                        <span class="text-xs text-[#334155]">Armada Rombongan & Keluarga Besar</span>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=MPV+Keluarga+Bali';" alt="Armada MPV Keluarga ValiaVoyage" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Armada MPV Nyaman untuk Keluarga</span>
+                        <span class="text-xs text-[#334155]">Kabin Lega & Full AC Dingin</span>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+                    <div class="h-60 overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/0A3656/FACC15?text=SUV+City+Car+Bali';" alt="Armada SUV & City Car ValiaVoyage" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 bg-white">
+                        <span class="text-[#0A2540] text-sm font-bold block">Unit SUV & City Car Prima</span>
+                        <span class="text-xs text-[#334155]">Siap Menjelajahi Seluruh Rute Bali</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORMULIR PEMESANAN INTERAKTIF LANGSUNG DI HALAMAN -->
+    <section id="booking-section" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-amber-100 text-amber-900 font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Reservasi Cepat & Praktis</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0A2540] mt-3 mb-3">Formulir Pemesanan Online</h2>
+                <p class="text-[#334155] text-sm sm:text-base leading-relaxed">Hitung estimasi biaya perjalanan Anda secara otomatis dan kirimkan detail pesanan langsung ke WhatsApp resmi ValiaVoyage.</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200">
+                <form id="inline-booking-form" onsubmit="sendBookingToWhatsApp(event, 'inline')" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Nama Pemesan -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Nama Lengkap *</label>
+                            <input type="text" id="inline-nama" required placeholder="Masukkan nama Anda" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-semibold text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                        </div>
+
+                        <!-- Nomor WhatsApp Pemesan -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Nomor WhatsApp Anda *</label>
+                            <input type="tel" id="inline-wa" required placeholder="Contoh: 08123456789" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-semibold text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Jenis Layanan -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Jenis Layanan *</label>
+                            <select id="inline-kategori" onchange="updateItemDropdown('inline')" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                                <option value="paket">Paket Wisata Bali</option>
+                                <option value="mobil">Sewa Mobil + Sopir & BBM (12 Jam)</option>
+                            </select>
+                        </div>
+
+                        <!-- Pilihan Paket atau Unit Mobil -->
+                        <div>
+                            <label id="inline-item-label" class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Pilih Paket Wisata *</label>
+                            <select id="inline-item" onchange="calculateBookingPrice('inline')" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                                <!-- Diisi JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <!-- Tanggal Mulai -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Tanggal Mulai *</label>
+                            <input type="date" id="inline-tanggal" required class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                        </div>
+
+                        <!-- Jumlah Peserta -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Jumlah Peserta (Orang) *</label>
+                            <input type="number" id="inline-peserta" min="1" max="50" value="4" oninput="calculateBookingPrice('inline')" required class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                        </div>
+
+                        <!-- Durasi Hari / Jumlah Unit -->
+                        <div>
+                            <label id="inline-qty-label" class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Jumlah Mobil / Hari *</label>
+                            <input type="number" id="inline-qty" min="1" max="30" value="1" oninput="calculateBookingPrice('inline')" required class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-2">Lokasi Penjemputan & Catatan Khusus</label>
+                        <textarea id="inline-catatan" rows="2" placeholder="Contoh: Jemput di Hotel area Kuta pukul 08.30 WITA, atau request lepas kunci..." class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3 text-sm font-medium text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800"></textarea>
+                    </div>
+
+                    <!-- Box Estimasi Harga -->
+                    <div class="bg-gradient-to-r from-[#072A44] to-emerald-800 rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-400 block">Estimasi Total Biaya</span>
+                            <span id="inline-breakdown" class="text-xs sm:text-sm text-white font-medium mt-1 block">Rp 650.000 x 1 mobil</span>
+                        </div>
+                        <div class="sm:text-right">
+                            <span id="inline-total" class="font-serif text-2xl sm:text-3xl font-bold text-white">Rp 650.000</span>
+                            <span class="block text-xs text-gold-400 font-semibold">Konfirmasi ketersediaan langsung via WhatsApp</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2.5 text-base cursor-pointer">
+                        <i data-lucide="send" class="w-5 h-5 text-gold-400"></i>
+                        <span>Pesan Sekarang via WhatsApp (0882-3087-4323)</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONI PELANGGAN & FAQ INTERAKTIF -->
+    <section id="testimoni" class="py-20 bg-[#072A44] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-gold-400 text-[#072A44] font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Pengalaman Wisatawan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3 mb-3">Apa Kata Klien ValiaVoyage?</h2>
+                <p class="text-slate-100 text-sm sm:text-base leading-relaxed">Kepuasan perjalanan Anda adalah prioritas utama kami di setiap rute wisata Bali.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimoni 1 (Kartu Putih Kontras Tinggi) -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-[#334155] text-sm leading-relaxed italic mb-6 font-medium">
+                            "Sewa Innova Zenix di ValiaVoyage selama 3 hari di Bali. Mobilnya masih sangat baru, wangi, bersih, dan drivernya ramah banget hafal jalan tikus biar nggak kena macet di Canggu & Uluwatu!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-xs">DM</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#0A2540]">Dimas Mahendra</h4>
+                            <span class="text-xs font-semibold text-emerald-700">Jakarta • Sewa Innova Zenix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 (Kartu Putih Kontras Tinggi) -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-[#334155] text-sm leading-relaxed italic mb-6 font-medium">
+                            "Rombongan kantor 12 orang pakai Hiace Commuter dari ValiaVoyage untuk trip Ubud & Kintamani. AC dingin sampai baris belakang, harga transparan sesuai kesepakatan awal. Mantap!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-ocean-900 text-white font-bold flex items-center justify-center text-xs">SR</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#0A2540]">Sinta Rahmawati</h4>
+                            <span class="text-xs font-semibold text-emerald-700">Surabaya • Hiace & Paket Ubud</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 (Kartu Putih Kontras Tinggi) -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-[#334155] text-sm leading-relaxed italic mb-6 font-medium">
+                            "Ambil paket Uluwatu Sunset & Kecak, dibantu pesan tiket Tari Kecak jadi nggak kehabisan kuota pas sunset. Lanjut makan malam seafood di Jimbaran, liburan benar-benar tinggal duduk manis."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center text-xs">AW</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#0A2540]">Arief Wijaya</h4>
+                            <span class="text-xs font-semibold text-emerald-700">Bandung • Paket Uluwatu Sunset</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (PERTANYAAN UMUM) -->
+    <section id="faq" class="py-20 bg-sand-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block bg-emerald-700 text-white font-bold text-xs uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">Bantuan & Informasi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0A2540] mt-3 mb-3">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <p class="text-[#334155] text-sm sm:text-base leading-relaxed">Informasi penting seputar layanan paket tur dan penyewaan armada ValiaVoyage.</p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-sm sm:text-base cursor-pointer">
+                        <span>1. Apakah harga sewa mobil sudah termasuk sopir dan bahan bakar (BBM)?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-700 transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed border-t border-slate-100 pt-3">
+                        Ya, seluruh harga sewa mobil yang tertera pada katalog kami sudah termasuk jasa sopir lokal Bali berpengalaman serta bahan bakar (BBM) untuk durasi pemakaian 12 jam per hari di area wisata utama Bali. Kami juga menyediakan opsi sewa lepas kunci berdasarkan ketersediaan unit.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-sm sm:text-base cursor-pointer">
+                        <span>2. Apakah jadwal perjalanan (itinerary) paket wisata bisa diubah sesuai keinginan?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-700 transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed border-t border-slate-100 pt-3">
+                        Tentu saja! Karena layanan ValiaVoyage bersifat <strong class="text-[#0A2540]">Private Tour</strong> (tidak digabung dengan tamu lain), Anda bebas menyesuaikan jam penjemputan, mengganti destinasi searah, maupun menambah pemberhentian kuliner atau pusat oleh-oleh khas Bali.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-sm sm:text-base cursor-pointer">
+                        <span>3. Bagaimana cara melakukan pemesanan dan pembayaran DP?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-700 transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed border-t border-slate-100 pt-3">
+                        Anda cukup mengisi formulir pemesanan di website ini atau klik tombol WhatsApp (0882-3087-4323). Tim admin kami akan segera mengonfirmasi ketersediaan jadwal dan mengirimkan invoice resmi. Cukup dengan DP ringan untuk mengunci jadwal, dan pelunasan dapat dilakukan saat penjemputan hari pertama di Bali.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-[#0A2540] text-sm sm:text-base cursor-pointer">
+                        <span>4. Area mana saja yang termasuk dalam fasilitas penjemputan gratis?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-700 transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed border-t border-slate-100 pt-3">
+                        Penjemputan dan pengantaran gratis berlaku untuk area Bandara Internasional I Gusti Ngurah Rai, Kuta, Legian, Seminyak, Canggu, Sanur, Jimbaran, Nusa Dua, dan Denpasar. Untuk area Ubud atau luar area tersebut dapat dikonfirmasikan terlebih dahulu dengan tim kami.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER LENGKAP -->
+    <footer id="kontak" class="bg-[#072A44] text-white pt-16 pb-10 border-t border-ocean-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+                <!-- Brand ValiaVoyage -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-800 to-emerald-700 flex items-center justify-center text-gold-400 border border-gold-400/40">
+                            <i data-lucide="compass" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white tracking-tight block leading-none">ValiaVoyage</span>
+                            <span class="text-[10px] uppercase tracking-[0.18em] text-gold-400 font-bold">Your Journey, Our Passion</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-100 leading-relaxed mb-6">
+                        Biro perjalanan wisata privat dan penyewaan mobil terpercaya di Kuta, Badung, Bali. Siap melayani liburan keluarga, honeymoon, hingga rombongan perusahaan.
+                    </p>
+                    <a href="https://wa.me/6288230874323?text=Halo%20ValiaVoyage%2C%20saya%20ingin%20konsultasi%20perjalanan%20di%20Bali." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>
+                        <span>Chat WhatsApp Sekarang</span>
+                    </a>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-5">Navigasi Cepat</h4>
+                    <ul class="space-y-3 text-sm text-slate-100">
+                        <li><a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a></li>
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Paket Wisata Bali</a></li>
+                        <li><a href="#armada" class="hover:text-gold-400 transition-colors">Armada Sewa Mobil</a></li>
+                        <li><a href="#galeri" class="hover:text-gold-400 transition-colors">Galeri Dokumentasi</a></li>
+                        <li><a href="#faq" class="hover:text-gold-400 transition-colors">Pertanyaan Umum (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Layanan Unggulan -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-5">Layanan Populer</h4>
+                    <ul class="space-y-3 text-sm text-slate-100">
+                        <li><button onclick="openBookingModal('paket', 'Ubud & Kintamani Full Day Tour')" class="hover:text-gold-400 transition-colors text-left cursor-pointer">Ubud & Kintamani Full Day</button></li>
+                        <li><button onclick="openBookingModal('paket', 'Eksplor Nusa Penida Barat')" class="hover:text-gold-400 transition-colors text-left cursor-pointer">Eksplor Nusa Penida Barat</button></li>
+                        <li><button onclick="openBookingModal('paket', 'Uluwatu Sunset & Kecak')" class="hover:text-gold-400 transition-colors text-left cursor-pointer">Uluwatu Sunset & Kecak</button></li>
+                        <li><button onclick="openBookingModal('mobil', 'Toyota Hiace Commuter')" class="hover:text-gold-400 transition-colors text-left cursor-pointer">Sewa Toyota Hiace Commuter</button></li>
+                        <li><button onclick="openBookingModal('mobil', 'Toyota Innova Zenix')" class="hover:text-gold-400 transition-colors text-left cursor-pointer">Sewa Toyota Innova Zenix</button></li>
+                    </ul>
+                </div>
+
+                <!-- Basecamp & Kontak -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-5">Basecamp & Kontak</h4>
+                    <ul class="space-y-4 text-sm text-slate-100">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                            <span>Kuta, Kabupaten Badung, Bali 80361</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold-400 shrink-0"></i>
+                            <a href="https://wa.me/6288230874323" target="_blank" rel="noopener" class="hover:text-gold-400 font-semibold">0882-3087-4323 (WhatsApp)</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold-400 shrink-0"></i>
+                            <span>Layanan Reservasi 24 Jam</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-200">
+                <p>&copy; 2026 ValiaVoyage Bali. All Rights Reserved. Your Journey, Our Passion.</p>
+                <p>Kuta, Badung • Bali, Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6288230874323?text=Halo%20ValiaVoyage%2C%20saya%20ingin%20tanya%20paket%20wisata%20%2F%20sewa%20mobil%20di%20Bali." target="_blank" rel="noopener" aria-label="Chat WhatsApp ValiaVoyage" class="fixed bottom-6 right-6 z-40 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-3.5 rounded-full shadow-2xl border-2 border-gold-400 flex items-center gap-2.5 transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6 text-gold-400"></i>
+        <span class="hidden sm:inline font-bold text-sm">Chat Admin</span>
+    </a>
+
+    <!-- MODAL DETAIL RUTE & FASILITAS (INCLUDE / EXCLUDE) -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#072A44]/85 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
+            <div class="relative h-60 shrink-0 bg-slate-200">
+                <img id="modal-pkg-img" src="" alt="Detail Paket Wisata" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#072A44]/95 via-[#072A44]/40 to-transparent"></div>
+                <button onclick="closeDetailModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white hover:bg-slate-100 text-[#0A2540] flex items-center justify-center shadow-md cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modal-pkg-badge" class="inline-block bg-gold-400 text-[#072A44] text-xs font-bold px-3.5 py-1 rounded-full mb-2"></span>
+                    <h3 id="modal-pkg-title" class="font-serif text-2xl font-bold text-white hero-text-shadow"></h3>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 bg-white">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-3 flex items-center gap-2">
+                        <i data-lucide="map" class="w-4 h-4 text-emerald-700"></i>
+                        Rute & Itinerary Perjalanan
+                    </h4>
+                    <ul id="modal-pkg-itinerary" class="space-y-2.5 text-sm text-[#334155] font-medium bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <!-- Diisi JS -->
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Include -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5 flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700"></i>
+                            Sudah Termasuk (Include)
+                        </h4>
+                        <ul id="modal-pkg-include" class="space-y-1.5 text-xs text-slate-800 font-medium">
+                            <!-- Diisi JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Exclude -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2.5 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-amber-700"></i>
+                            Belum Termasuk (Exclude)
+                        </h4>
+                        <ul id="modal-pkg-exclude" class="space-y-1.5 text-xs text-slate-800 font-medium">
+                            <!-- Diisi JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+                <div>
+                    <span class="text-xs font-semibold text-[#334155] block">Harga Paket</span>
+                    <span id="modal-pkg-price" class="font-serif text-xl font-bold text-[#0A2540]"></span>
+                </div>
+                <div class="flex gap-3">
+                    <button id="modal-pkg-book-btn" class="flex-1 sm:flex-initial bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Pesan Paket Ini</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PEMESANAN INTERAKTIF POP-UP -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#072A44]/85 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <div class="bg-[#072A44] px-6 py-5 flex items-center justify-between text-white">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">ValiaVoyage Booking</span>
+                    <h3 class="font-serif text-xl font-bold text-white">Reservasi Layanan Bali</h3>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="Tutup Form" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="sendBookingToWhatsApp(event, 'modal')" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto bg-white">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Nama Lengkap *</label>
+                        <input type="text" id="modal-nama" required placeholder="Nama Anda" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">No. WhatsApp Anda *</label>
+                        <input type="tel" id="modal-wa" required placeholder="0812xxxxxxxx" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Jenis Layanan *</label>
+                        <select id="modal-kategori" onchange="updateItemDropdown('modal')" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                            <option value="paket">Paket Wisata Bali</option>
+                            <option value="mobil">Sewa Mobil + Sopir & BBM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="modal-item-label" class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Pilih Paket *</label>
+                        <select id="modal-item" onchange="calculateBookingPrice('modal')" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                            <!-- Diisi JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Tanggal *</label>
+                        <input type="date" id="modal-tanggal" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Peserta (Org) *</label>
+                        <input type="number" id="modal-peserta" min="1" max="50" value="4" oninput="calculateBookingPrice('modal')" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+                    <div>
+                        <label id="modal-qty-label" class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Unit / Hari *</label>
+                        <input type="number" id="modal-qty" min="1" max="30" value="1" oninput="calculateBookingPrice('modal')" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1.5">Hotel Penjemputan / Catatan</label>
+                    <input type="text" id="modal-catatan" placeholder="Misal: Jemput Hotel Kuta pukul 08.30 WITA" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                </div>
+
+                <div class="bg-[#072A44] text-white rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-gold-400 font-bold block">Estimasi Total</span>
+                        <span id="modal-breakdown" class="text-xs text-slate-100 font-medium">Rp 650.000 x 1 mobil</span>
+                    </div>
+                    <span id="modal-total" class="font-serif text-xl sm:text-2xl font-bold text-white">Rp 650.000</span>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                    <span>Kirim Pesanan ke WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA PAKET WISATA & ARMADA VALIAVOYAGE
+        // ==========================================
+        const WHATSAPP_NUMBER = '6288230874323';
+
+        // Ganti nilai properti 'image' di bawah ini dengan link foto asli Anda jika sudah di-hosting
+        const tourPackages = [
+            {
+                id: 'ubud-kintamani',
+                name: 'Ubud & Kintamani Full Day Tour',
+                price: 650000,
+                billingType: 'per_unit',
+                unitLabel: '/ mobil',
+                duration: '10 - 12 Jam (Private Tour)',
+                badge: 'Favorit Keluarga',
+                destinations: ['Tegalalang Rice Terrace', 'Pura Tirta Empul', 'Gunung Batur Kintamani', 'Desa Adat Bali'],
+                image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/900x600/0A3656/FACC15?text=Ubud+%26+Kintamani+Tour',
+                itinerary: [
+                    '08.30 WITA – Penjemputan di Hotel (Area Kuta/Seminyak/Sanur/Ubud)',
+                    '10.00 WITA – Eksplorasi Sawah Terasering Tegalalang Ubud',
+                    '11.30 WITA – Mengunjungi Pura Suci Tirta Empul Tampak Siring',
+                    '13.00 WITA – Makan Siang dengan Panorama Kaldera Gunung & Danau Batur Kintamani',
+                    '15.30 WITA – Singgah di Desa Adat Bali / Agrowisata Kopi Luwak',
+                    '18.00 WITA – Kembali menuju Hotel dengan nyaman'
+                ],
+                include: [
+                    'Mobil Privat Nyaman Full AC',
+                    'Driver Lokal Ramah & Berpengalaman',
+                    'Bahan Bakar Minyak (BBM)',
+                    'Air Mineral selama perjalanan'
+                ],
+                exclude: [
+                    'Tiket masuk objek wisata',
+                    'Makan siang & pengeluaran pribadi',
+                    'Biaya parkir & tol (jika ada)'
+                ]
+            },
+            {
+                id: 'nusa-penida-barat',
+                name: 'Eksplor Nusa Penida Barat',
+                price: 850000,
+                billingType: 'per_person',
+                unitLabel: '/ orang',
+                duration: '1 Hari Penuh (06.30 - 17.30)',
+                badge: 'Best Seller Bahari',
+                destinations: ['Kelingking Beach', 'Broken Beach', "Angel's Billabong", 'Crystal Bay'],
+                image: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/900x600/0A3656/FACC15?text=Nusa+Penida+Barat',
+                itinerary: [
+                    '06.30 WITA – Penjemputan Hotel menuju Pelabuhan Sanur',
+                    '08.00 WITA – Penyeberangan Fast Boat Sanur menuju Nusa Penida',
+                    '09.30 WITA – Kunjungan ke Angel’s Billabong & Broken Beach (Pasih Uug)',
+                    '12.00 WITA – Makan siang di restoran lokal Nusa Penida',
+                    '13.30 WITA – Foto ikonik di tebing Kelingking Beach & bersantai di Crystal Bay',
+                    '16.30 WITA – Kembali ke Sanur dengan Fast Boat & antar kembali ke Hotel'
+                ],
+                include: [
+                    'Antar Jemput Hotel ke Pelabuhan Sanur PP',
+                    'Tiket Fast Boat Sanur – Nusa Penida PP',
+                    'Mobil Privat Ber-AC + Driver di Nusa Penida',
+                    'Makan siang & tiket masuk objek wisata'
+                ],
+                exclude: [
+                    'Retribusi masuk Nusa Penida (Rp 25.000/org)',
+                    'Keperluan pribadi & aktivitas snorkeling tambahan'
+                ]
+            },
+            {
+                id: 'uluwatu-sunset',
+                name: 'Uluwatu Sunset & Kecak',
+                price: 550000,
+                billingType: 'per_unit',
+                unitLabel: '/ mobil',
+                duration: '8 - 10 Jam (Half / Full Day)',
+                badge: 'Romantis & Budaya',
+                destinations: ['Pantai Melasti', 'Pura Luhur Uluwatu', 'Tari Kecak Sunset', 'Jimbaran Seafood'],
+                image: 'https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/900x600/0A3656/FACC15?text=Uluwatu+Sunset+%26+Kecak',
+                itinerary: [
+                    '11.00 WITA – Penjemputan di Hotel area Bali Selatan / Kuta',
+                    '12.30 WITA – Menikmati keindahan tebing kapur & air jernih Pantai Melasti',
+                    '15.30 WITA – Mengunjungi Pura Luhur Uluwatu di atas tebing samudra',
+                    '18.00 WITA – Menyaksikan pertunjukan kolosal Tari Kecak berlatar Sunset',
+                    '20.00 WITA – Makan malam romantis hidangan laut segar di tepi Pantai Jimbaran',
+                    '21.30 WITA – Pengantaran kembali ke Hotel'
+                ],
+                include: [
+                    'Mobil Privat Nyaman Full AC',
+                    'Driver Lokal sekaligus asisten foto wisata',
+                    'Bahan Bakar Minyak (BBM)',
+                    'Air Mineral selama tur'
+                ],
+                exclude: [
+                    'Tiket masuk Pantai Melasti & Pura Uluwatu',
+                    'Tiket pertunjukan Tari Kecak',
+                    'Makan malam seafood di Jimbaran'
+                ]
+            },
+            {
+                id: 'bedugul-tanahlot',
+                name: 'Bedugul & Tanah Lot',
+                price: 600000,
+                billingType: 'per_unit',
+                unitLabel: '/ mobil',
+                duration: '10 - 12 Jam (Private Tour)',
+                badge: 'Ikonik Bali',
+                destinations: ['Pura Ulun Danu Beratan', 'Handara Iconic Gate', 'Pura Tanah Lot'],
+                image: 'https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/900x600/0A3656/FACC15?text=Bedugul+%26+Tanah+Lot',
+                itinerary: [
+                    '08.30 WITA – Penjemputan dari Hotel menuju kawasan dataran tinggi Tabanan',
+                    '10.30 WITA – Mengunjungi ikon Bali Pura Ulun Danu Beratan Bedugul',
+                    '12.00 WITA – Sesi foto estetik di Handara Iconic Gate',
+                    '13.30 WITA – Makan siang di restoran sejuk kawasan Bedugul',
+                    '16.30 WITA – Menikmati panorama pura di atas batu karang Pura Tanah Lot saat senja',
+                    '19.00 WITA – Kembali ke Hotel'
+                ],
+                include: [
+                    'Mobil Privat Nyaman Full AC',
+                    'Driver Lokal Ramah & Profesional',
+                    'Bahan Bakar Minyak (BBM)',
+                    'Air Mineral kemasan'
+                ],
+                exclude: [
+                    'Tiket masuk Pura Ulun Danu, Handara & Tanah Lot',
+                    'Makan siang & biaya parkir'
+                ]
+            }
+        ];
+        // Ganti nilai properti 'image' pada daftar armada di bawah ini dengan URL foto unit asli ValiaVoyage jika sudah di-hosting
+        const carFleet = [
+            {
+                id: 'hiace-commuter',
+                name: 'Toyota Hiace Commuter',
+                capacity: '14 Penumpang',
+                transmission: 'Manual',
+                price: 1300000,
+                durationLabel: '/ 12 jam',
+                tag: 'Grup & Rombongan',
+                image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/800x600/0A3656/FACC15?text=Toyota+Hiace+Commuter',
+                note: 'Termasuk Sopir & BBM • Kabin Luas & Bagasi Besar'
+            },
+            {
+                id: 'innova-reborn',
+                name: 'Toyota Innova Reborn',
+                capacity: '6 Penumpang',
+                transmission: 'Automatic / Manual',
+                price: 900000,
+                durationLabel: '/ 12 jam',
+                tag: 'Kenyamanan Premium',
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/800x600/0A3656/FACC15?text=Toyota+Innova+Reborn',
+                note: 'Termasuk Sopir & BBM • Suspensi Empuk Keluarga'
+            },
+            {
+                id: 'innova-zenix',
+                name: 'Toyota Innova Zenix',
+                capacity: '6 Penumpang',
+                transmission: 'Automatic (CVT)',
+                price: 950000,
+                durationLabel: '/ 12 jam',
+                tag: 'Unit Terbaru & Modern',
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/800x600/0A3656/FACC15?text=Toyota+Innova+Zenix',
+                note: 'Termasuk Sopir & BBM • Desain Modern & Kabin Senyap'
+            },
+            {
+                id: 'all-new-avanza',
+                name: 'All New Avanza',
+                capacity: '6 Penumpang',
+                transmission: 'Automatic / Manual',
+                price: 800000,
+                durationLabel: '/ 12 jam',
+                tag: 'Favorit & Ekonomis',
+                image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+                fallbackImg: 'https://placehold.co/800x600/0A3656/FACC15?text=All+New+Avanza',
+                note: 'Termasuk Sopir & BBM • Lincah di Semua Rute Bali'
+            }
+        ];
+
+        // Format mata uang Rupiah
+        function formatIDR(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // ==========================================
+        // RENDER KATALOG PAKET WISATA & ARMADA
+        // ==========================================
+        function renderTourPackages() {
+            const container = document.getElementById('packages-grid');
+            container.innerHTML = tourPackages.map(pkg => `
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img 
+                            src="${pkg.image}" 
+                            onerror="this.onerror=null;this.src='${pkg.fallbackImg}';"
+                            alt="${pkg.name}" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#072A44]/95 via-[#072A44]/30 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-gold-400 text-[#072A44] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md">
+                            ${pkg.badge}
+                        </span>
+                        <div class="absolute bottom-4 left-6 right-6 text-white">
+                            <div class="flex items-center gap-1.5 text-gold-400 text-xs font-bold mb-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                <span>${pkg.duration}</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white hero-text-shadow">${pkg.name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#334155] block mb-2.5">Destinasi Utama:</span>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${pkg.destinations.map(dest => `
+                                    <span class="inline-flex items-center gap-1.5 bg-slate-100 text-[#0A2540] text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i>
+                                        ${dest}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-semibold text-[#334155] block">Harga Paket</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="font-serif text-2xl font-bold text-[#0A2540]">${formatIDR(pkg.price)}</span>
+                                    <span class="text-xs font-bold text-emerald-700">${pkg.unitLabel}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openDetailModal('${pkg.id}')" class="px-4 py-3 rounded-xl border-2 border-[#0A2540]/20 text-[#0A2540] hover:bg-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                                    Detail Rute & Fasilitas
+                                </button>
+                                <button onclick="openBookingModal('paket', '${pkg.name}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-md transition-colors cursor-pointer">
+                                    Pesan Paket
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCarFleet() {
+            const container = document.getElementById('fleet-grid');
+            container.innerHTML = carFleet.map(car => `
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-slate-200">
+                        <img 
+                            src="${car.image}" 
+                            onerror="this.onerror=null;this.src='${car.fallbackImg}';"
+                            alt="${car.name} - ValiaVoyage Bali" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 bg-[#072A44] text-gold-400 text-[11px] font-bold px-3.5 py-1 rounded-full shadow-md">
+                            ${car.tag}
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-[#0A2540] mb-3">${car.name}</h3>
+                            <div class="space-y-2 text-xs text-[#334155] mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="users" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                                    <span>Kapasitas: <strong class="text-[#0A2540]">${car.capacity}</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="settings-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                                    <span>Transmisi: <strong class="text-[#0A2540]">${car.transmission}</strong></span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i data-lucide="fuel" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                                    <span class="text-emerald-800 font-bold">${car.note}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200">
+                            <div class="mb-3">
+                                <span class="font-serif text-xl font-bold text-[#0A2540]">${formatIDR(car.price)}</span>
+                                <span class="text-xs text-[#334155] font-bold">${car.durationLabel}</span>
+                            </div>
+                            <button onclick="openBookingModal('mobil', '${car.name}')" class="w-full bg-[#072A44] hover:bg-ocean-800 text-white text-xs font-bold py-3 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Sewa Mobil Ini</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // MODAL DETAIL RUTE & INCLUDE/EXCLUDE
+        // ==========================================
+        function openDetailModal(pkgId) {
+            const pkg = tourPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+
+            const modalImg = document.getElementById('modal-pkg-img');
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = pkg.fallbackImg;
+            };
+            modalImg.src = pkg.image;
+            document.getElementById('modal-pkg-badge').textContent = `${pkg.badge} • ${pkg.duration}`;
+            document.getElementById('modal-pkg-title').textContent = pkg.name;
+            document.getElementById('modal-pkg-price').textContent = `${formatIDR(pkg.price)} ${pkg.unitLabel}`;
+
+            document.getElementById('modal-pkg-itinerary').innerHTML = pkg.itinerary.map(step => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-700 mt-1.5 shrink-0"></span>
+                    <span>${step}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-pkg-include').innerHTML = pkg.include.map(inc => `
+                <li class="flex items-start gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"></i>
+                    <span>${inc}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-pkg-exclude').innerHTML = pkg.exclude.map(exc => `
+                <li class="flex items-start gap-1.5">
+                    <i data-lucide="minus" class="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5"></i>
+                    <span>${exc}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-pkg-book-btn').onclick = () => {
+                closeDetailModal();
+                openBookingModal('paket', pkg.name);
+            };
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // LOGIKA KALKULATOR & FORM PEMESANAN WHATSAPP
+        // ==========================================
+        function updateItemDropdown(prefix, preselectedName = '') {
+            const category = document.getElementById(`${prefix}-kategori`).value;
+            const itemSelect = document.getElementById(`${prefix}-item`);
+            const itemLabel = document.getElementById(`${prefix}-item-label`);
+            const qtyLabel = document.getElementById(`${prefix}-qty-label`);
+
+            if (category === 'paket') {
+                itemLabel.textContent = 'Pilih Paket Wisata *';
+                qtyLabel.textContent = 'Jumlah Mobil / Hari *';
+                itemSelect.innerHTML = tourPackages.map(pkg => `
+                    <option value="${pkg.name}" data-price="${pkg.price}" data-billing="${pkg.billingType}" data-unit="${pkg.unitLabel}">
+                        ${pkg.name} (${formatIDR(pkg.price)} ${pkg.unitLabel})
+                    </option>
+                `).join('');
+            } else {
+                itemLabel.textContent = 'Pilih Armada Mobil *';
+                qtyLabel.textContent = 'Durasi Hari / Unit *';
+                itemSelect.innerHTML = carFleet.map(car => `
+                    <option value="${car.name}" data-price="${car.price}" data-billing="per_unit" data-unit="/ 12 jam">
+                        ${car.name} (${formatIDR(car.price)} / 12 jam)
+                    </option>
+                `).join('');
+            }
+
+            if (preselectedName) {
+                for (let i = 0; i < itemSelect.options.length; i++) {
+                    if (itemSelect.options[i].value === preselectedName) {
+                        itemSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            calculateBookingPrice(prefix);
+        }
+
+        function calculateBookingPrice(prefix) {
+            const category = document.getElementById(`${prefix}-kategori`).value;
+            const itemSelect = document.getElementById(`${prefix}-item`);
+            const selectedOpt = itemSelect.options[itemSelect.selectedIndex];
+            if (!selectedOpt) return;
+
+            const price = parseInt(selectedOpt.getAttribute('data-price')) || 0;
+            const billingType = selectedOpt.getAttribute('data-billing');
+            const pax = Math.max(1, parseInt(document.getElementById(`${prefix}-peserta`).value) || 1);
+            const qty = Math.max(1, parseInt(document.getElementById(`${prefix}-qty`).value) || 1);
+
+            let total = 0;
+            let breakdownText = '';
+
+            if (category === 'paket' && billingType === 'per_person') {
+                total = price * pax;
+                breakdownText = `${formatIDR(price)} x ${pax} orang`;
+            } else if (category === 'paket') {
+                total = price * qty;
+                breakdownText = `${formatIDR(price)} x ${qty} mobil (${pax} peserta)`;
+            } else {
+                total = price * qty;
+                breakdownText = `${formatIDR(price)} x ${qty} unit/hari (${pax} penumpang)`;
+            }
+
+            document.getElementById(`${prefix}-breakdown`).textContent = breakdownText;
+            document.getElementById(`${prefix}-total`).textContent = formatIDR(total);
+        }
+
+        function handleQuickSearch(event) {
+            event.preventDefault();
+            const layanan = document.getElementById('search-layanan').value;
+            const tanggal = document.getElementById('search-tanggal').value;
+            const peserta = document.getElementById('search-peserta').value;
+
+            // Sinkronkan ke form inline dan buka modal booking
+            document.getElementById('inline-kategori').value = layanan;
+            document.getElementById('inline-tanggal').value = tanggal;
+            document.getElementById('inline-peserta').value = peserta;
+            updateItemDropdown('inline');
+
+            openBookingModal(layanan, '', tanggal, peserta);
+        }
+
+        function openBookingModal(category = 'paket', itemName = '', dateVal = '', paxVal = '') {
+            document.getElementById('modal-kategori').value = category;
+            updateItemDropdown('modal', itemName);
+
+            if (dateVal) {
+                document.getElementById('modal-tanggal').value = dateVal;
+            }
+            if (paxVal) {
+                document.getElementById('modal-peserta').value = paxVal;
+            }
+
+            calculateBookingPrice('modal');
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function sendBookingToWhatsApp(event, prefix) {
+            event.preventDefault();
+
+            const nama = document.getElementById(`${prefix}-nama`).value.trim();
+            const waUser = document.getElementById(`${prefix}-wa`).value.trim();
+            const kategori = document.getElementById(`${prefix}-kategori`).value === 'paket' ? 'Paket Wisata Bali' : 'Sewa Mobil + Sopir & BBM';
+            const item = document.getElementById(`${prefix}-item`).value;
+            const tanggal = document.getElementById(`${prefix}-tanggal`).value;
+            const peserta = document.getElementById(`${prefix}-peserta`).value;
+            const qty = document.getElementById(`${prefix}-qty`).value;
+            const catatan = document.getElementById(`${prefix}-catatan`).value.trim() || '-';
+            const estimasiTotal = document.getElementById(`${prefix}-total`).textContent;
+
+            const pesan = `Halo Admin *ValiaVoyage*! Saya ingin melakukan pemesanan layanan di Bali dengan detail berikut:
+
+*Nama Pemesan:* ${nama}
+*No. WhatsApp:* ${waUser}
+*Jenis Layanan:* ${kategori}
+*Pilihan Paket / Armada:* ${item}
+*Tanggal Keberangkatan:* ${tanggal}
+*Jumlah Peserta:* ${peserta} Orang
+*Durasi / Jumlah Unit:* ${qty} Hari/Unit
+*Estimasi Total Biaya:* ${estimasiTotal}
+*Lokasi Jemput / Catatan:* ${catatan}
+
+Mohon info ketersediaan jadwalnya. Terima kasih!`;
+
+            const encodedMessage = encodeURIComponent(pesan);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(waUrl, '_blank', 'noopener');
+        }
+
+        // ==========================================
+        // FAQ ACCORDION INTERAKTIF
+        // ==========================================
+        function toggleFaq(index) {
+            const answers = document.querySelectorAll('.faq-answer');
+            const icons = document.querySelectorAll('.faq-icon');
+
+            answers.forEach((ans, i) => {
+                if (i === index) {
+                    ans.classList.toggle('hidden');
+                    icons[i].classList.toggle('rotate-180');
+                } else {
+                    ans.classList.add('hidden');
+                    icons[i].classList.remove('rotate-180');
+                }
+            });
+        }
+
+        // ==========================================
+        // INISIALISASI HALAMAN
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTourPackages();
+            renderCarFleet();
+            updateItemDropdown('inline');
+            updateItemDropdown('modal');
+            lucide.createIcons();
+
+            // Set default tanggal hari ini
+            const today = new Date().toISOString().split('T')[0];
+            ['search-tanggal', 'inline-tanggal', 'modal-tanggal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.min = today;
+                    el.value = today;
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Tutup modal jika klik area luar
+            window.addEventListener('click', (e) => {
+                if (e.target === document.getElementById('detail-modal')) closeDetailModal();
+                if (e.target === document.getElementById('booking-modal')) closeBookingModal();
+            });
+        });
+    </script>
+</body>
+</html>
