@@ -1324,5 +1324,20 @@ Mohon info ketersediaan jadwalnya. Terima kasih!`;
             });
         });
     </script>
-</body>
+</body> 
 </html>
+<script>
+const valiaPhotos = [
+  "valia%20unit%201.jpeg",
+  "valia%20unit%202.jpeg",
+  "valia%20unit%203.jpeg",
+  "valia%20unit%204.jpeg",
+  "valia%20unit%205.jpeg",
+  "valia%20unit%206.jpeg"
+];
+document.querySelectorAll('img').forEach((img, i) => {
+  if (img.src.includes('unsplash')) {
+    img.src = valiaPhotos[i % valiaPhotos.length];
+  }
+});
+</script>
